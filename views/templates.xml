@@ -1,0 +1,24 @@
+<odoo>
+    <template id="gallery" name="gallery_website">
+        <t t-call="website.layout">
+            <div class="container mg-5">
+                <h1 style="text-align:center;">Contacts Website</h1>
+                <div class="row">
+                    <t t-foreach="partners" t-as="partner">
+                        <div class="col-md-3 text-center mb-4">
+                            <img t-att-src="'/web/image/res.partner/%s/image_1920' % partner.id"
+                                 alt=""
+                                 style="width:150px; height:150px; object-fit:cover;"/>
+                            <h5>
+                                <t t-esc="partner.name"/>
+                            </h5>
+                            <p>
+                                <t t-esc="partner.contact_address"/>
+                            </p>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
